@@ -664,14 +664,13 @@
     const { useState, useEffect } = React;
 
     // Version tracking
-    const DATA_VERSION = 4;
+    const DATA_VERSION = 5; // 2026-12-29: Linde price increase
     const VERSION_KEY = 'calox_data_version';
     (() => {
       try {
         const savedVersion = localStorage.getItem(VERSION_KEY);
         if (savedVersion !== String(DATA_VERSION)) {
           localStorage.removeItem('calox_products_v2');
-          localStorage.removeItem('calox_inventory_v2');
           localStorage.setItem(VERSION_KEY, String(DATA_VERSION));
         }
       } catch (e) {}
@@ -703,30 +702,30 @@
 
     // Product data
     const initialProducts = [
-      { id: 1, caloxCode: "LNG160L", lindeCode: "NI MLC160-22", description: "LIQUID NITROGEN MEDICAL 160L REFILL", lindeCost: 113.56, caloxSaleRate: 278.00, category: "Liquid Nitrogen", size: "LC160" },
-      { id: 2, caloxCode: "LNG230L", lindeCode: "NI MLC230-22", description: "LIQUID NITROGEN MEDICAL 230L REFILL", lindeCost: 135.10, caloxSaleRate: 372.00, category: "Liquid Nitrogen", size: "LC230" },
-      { id: 3, caloxCode: "MG010", lindeCode: "NS M-E", description: "NITROUS OXIDE USP E", lindeCost: 45.11, caloxSaleRate: 70.00, category: "Nitrous Oxide", size: "E" },
-      { id: 4, caloxCode: null, lindeCode: "NS M-20", description: "NITROUS OXIDE USP 20LB", lindeCost: 88.55, caloxSaleRate: null, category: "Nitrous Oxide", size: "20LB" },
-      { id: 5, caloxCode: "MG030", lindeCode: "NS M-50", description: "NITROUS OXIDE USP 50LB", lindeCost: 197.42, caloxSaleRate: 235.00, category: "Nitrous Oxide", size: "H/50LB" },
-      { id: 6, caloxCode: "MG040", lindeCode: "CD M-E", description: "CARBON DIOXIDE USP E", lindeCost: 15.40, caloxSaleRate: 33.25, category: "Carbon Dioxide", size: "E" },
-      { id: 7, caloxCode: null, lindeCode: "CD M-20", description: "CARBON DIOXIDE 20LB", lindeCost: null, caloxSaleRate: null, category: "Carbon Dioxide", size: "20LB" },
-      { id: 8, caloxCode: "MG045", lindeCode: "CD M-20S", description: "CARBON DIOXIDE USP 20LB", lindeCost: 36.57, caloxSaleRate: 70.00, category: "Carbon Dioxide", size: "F/20LB" },
-      { id: 9, caloxCode: "MG050", lindeCode: "CD M-50", description: "CARBON DIOXIDE USP 50LB", lindeCost: 46.55, caloxSaleRate: 98.50, category: "Carbon Dioxide", size: "H/50LB" },
-      { id: 10, caloxCode: null, lindeCode: "CD M-50S", description: "CARBON DIOXIDE USP 50LB SIPHON", lindeCost: null, caloxSaleRate: null, category: "Carbon Dioxide", size: "H/50LB" },
-      { id: 11, caloxCode: "MGCO2-20BEV", lindeCode: "CD BEVCARB-20", description: "CO2 BEVERAGE 20LBS", lindeCost: 26.01, caloxSaleRate: 50.00, category: "Carbon Dioxide", size: "20LB" },
-      { id: 12, caloxCode: "MGCO2-50BEV", lindeCode: "CD BEVCARB-50", description: "CO2 BEVERAGE 50LBS", lindeCost: 60.76, caloxSaleRate: 117.50, category: "Carbon Dioxide", size: "50LB" },
+      { id: 1, caloxCode: "LNG160L", lindeCode: "NI MLC160-22", description: "LIQUID NITROGEN MEDICAL 160L REFILL", lindeCost: 124.92, caloxSaleRate: 278.00, category: "Liquid Nitrogen", size: "LC160" },
+      { id: 2, caloxCode: "LNG230L", lindeCode: "NI MLC230-22", description: "LIQUID NITROGEN MEDICAL 230L REFILL", lindeCost: 148.61, caloxSaleRate: 372.00, category: "Liquid Nitrogen", size: "LC230" },
+      { id: 3, caloxCode: "MG010", lindeCode: "NS M-E", description: "NITROUS OXIDE USP E", lindeCost: 49.62, caloxSaleRate: 70.00, category: "Nitrous Oxide", size: "E" },
+      { id: 4, caloxCode: null, lindeCode: "NS M-20", description: "NITROUS OXIDE USP 20LB", lindeCost: 97.41, caloxSaleRate: null, category: "Nitrous Oxide", size: "20LB" },
+      { id: 5, caloxCode: "MG030", lindeCode: "NS M-50", description: "NITROUS OXIDE USP 50LB", lindeCost: 217.16, caloxSaleRate: 235.00, category: "Nitrous Oxide", size: "H/50LB" },
+      { id: 6, caloxCode: "MG040", lindeCode: "CD M-E", description: "CARBON DIOXIDE USP E", lindeCost: 16.94, caloxSaleRate: 33.25, category: "Carbon Dioxide", size: "E" },
+      { id: 7, caloxCode: null, lindeCode: "CD M-20", description: "CARBON DIOXIDE 20LB", lindeCost: 41.83, caloxSaleRate: null, category: "Carbon Dioxide", size: "20LB" },
+      { id: 8, caloxCode: "MG045", lindeCode: "CD M-20S", description: "CARBON DIOXIDE USP 20LB", lindeCost: 41.83, caloxSaleRate: 70.00, category: "Carbon Dioxide", size: "F/20LB" },
+      { id: 9, caloxCode: "MG050", lindeCode: "CD M-50", description: "CARBON DIOXIDE USP 50LB", lindeCost: 51.21, caloxSaleRate: 98.50, category: "Carbon Dioxide", size: "H/50LB" },
+      { id: 10, caloxCode: null, lindeCode: "CD M-50S", description: "CARBON DIOXIDE USP 50LB SIPHON", lindeCost: 98.20, caloxSaleRate: null, category: "Carbon Dioxide", size: "H/50LB" },
+      { id: 11, caloxCode: "MGCO2-20BEV", lindeCode: "CD BEVCARB-20", description: "CO2 BEVERAGE 20LBS", lindeCost: 28.61, caloxSaleRate: 50.00, category: "Carbon Dioxide", size: "20LB" },
+      { id: 12, caloxCode: "MGCO2-50BEV", lindeCode: "CD BEVCARB-50", description: "CO2 BEVERAGE 50LBS", lindeCost: 66.84, caloxSaleRate: 117.50, category: "Carbon Dioxide", size: "50LB" },
       { id: 13, caloxCode: null, lindeCode: "NI M 55", description: "NITROGEN NF 55", lindeCost: null, caloxSaleRate: null, category: "Nitrogen", size: "55" },
-      { id: 14, caloxCode: "MG080", lindeCode: "NI M-K", description: "NITROGEN MEDICAL GAS H 255CF", lindeCost: 13.59, caloxSaleRate: 48.25, category: "Nitrogen", size: "H/K" },
-      { id: 15, caloxCode: "MG090", lindeCode: "AI M-E", description: "COMP AIR MEDICAL GAS E 22CF", lindeCost: 13.22, caloxSaleRate: 26.75, category: "Air", size: "E" },
-      { id: 16, caloxCode: "MG100", lindeCode: "AI M-K", description: "COMP AIR MEDICAL GAS H 232CF", lindeCost: 21.94, caloxSaleRate: 44.25, category: "Air", size: "H/K" },
+      { id: 14, caloxCode: "MG080", lindeCode: "NI M-K", description: "NITROGEN MEDICAL GAS H 255CF", lindeCost: 15.54, caloxSaleRate: 48.25, category: "Nitrogen", size: "H/K" },
+      { id: 15, caloxCode: "MG090", lindeCode: "AI M-E", description: "COMP AIR MEDICAL GAS E 22CF", lindeCost: 15.13, caloxSaleRate: 26.75, category: "Air", size: "E" },
+      { id: 16, caloxCode: "MG100", lindeCode: "AI M-K", description: "COMP AIR MEDICAL GAS H 232CF", lindeCost: 24.13, caloxSaleRate: 44.25, category: "Air", size: "H/K" },
       { id: 17, caloxCode: "MG110", lindeCode: "HE M-E", description: "HELIUM USP E", lindeCost: 54.65, caloxSaleRate: 197.75, category: "Helium", size: "E" },
-      { id: 18, caloxCode: "MG120", lindeCode: "HE M-K", description: "HELIUM USP K", lindeCost: 174.93, caloxSaleRate: 750.00, category: "Helium", size: "H/K" },
+      { id: 18, caloxCode: "MG120", lindeCode: "HE M-K", description: "HELIUM USP K", lindeCost: 785.02, caloxSaleRate: 750.00, category: "Helium", size: "H/K" },
       { id: 19, caloxCode: null, lindeCode: "HE M-H", description: "HELIUM USP H", lindeCost: 184.22, caloxSaleRate: null, category: "Helium", size: "H" },
       { id: 20, caloxCode: "MG125", lindeCode: "HE 5.0UH-G", description: "HELIUM 99.999% UHP G", lindeCost: 212.49, caloxSaleRate: 380.00, category: "Helium", size: "G" },
       { id: 21, caloxCode: null, lindeCode: "HE 55", description: "HELIUM 55", lindeCost: 68.52, caloxSaleRate: null, category: "Helium", size: "55" },
-      { id: 22, caloxCode: "MG130", lindeCode: "HE B-55", description: "HELIUM BALLOON 55", lindeCost: 31.82, caloxSaleRate: 200.00, category: "Helium", size: "55" },
-      { id: 23, caloxCode: "MG140", lindeCode: "HE B-Kt", description: "HELIUM BALLOON K", lindeCost: 504.70, caloxSaleRate: 715.00, category: "Helium", size: "K" },
-      { id: 24, caloxCode: null, lindeCode: "HE B-Q", description: "HELIUM BALLOON Q", lindeCost: 66.95, caloxSaleRate: null, category: "Helium", size: "Q" },
+      { id: 22, caloxCode: "MG130", lindeCode: "HE B-55", description: "HELIUM BALLOON 55", lindeCost: 84.79, caloxSaleRate: 200.00, category: "Helium", size: "55" },
+      { id: 23, caloxCode: "MG140", lindeCode: "HE B-T", description: "HELIUM BALLOON T", lindeCost: 403.40, caloxSaleRate: 715.00, category: "Helium", size: "T" },
+      { id: 24, caloxCode: null, lindeCode: "HE B-Q", description: "HELIUM BALLOON Q", lindeCost: 122.12, caloxSaleRate: null, category: "Helium", size: "Q" },
       { id: 25, caloxCode: null, lindeCode: "HE K", description: "HELIUM K", lindeCost: 94.08, caloxSaleRate: null, category: "Helium", size: "K" },
       { id: 26, caloxCode: "MG210", lindeCode: "LD CO1C-E", description: "LUNG DF NIT-CO .3%-HEL E", lindeCost: 142.51, caloxSaleRate: 280.00, category: "Lung Diffusion", size: "E" },
       { id: 27, caloxCode: "MG265", lindeCode: "LD CO1C-K", description: "LUNG DF NIT-CO .3%-HEL K", lindeCost: 164.40, caloxSaleRate: 392.00, category: "Lung Diffusion", size: "H/K" },
@@ -739,8 +738,8 @@
       { id: 34, caloxCode: "MG185", lindeCode: "MM OXCD5-K", description: "OXY-CO2 5% USP K", lindeCost: 50.36, caloxSaleRate: 149.00, category: "Mixtures", size: "H/K" },
       { id: 35, caloxCode: null, lindeCode: "OX 4.3UH-K", description: "OXYGEN 99.993% UHP K", lindeCost: null, caloxSaleRate: null, category: "Oxygen", size: "K" },
       { id: 36, caloxCode: null, lindeCode: "OX M-BULKDS", description: "OXYGEN LIQUID USP NAIG", lindeCost: 0.38, caloxSaleRate: null, category: "Liquid Oxygen", size: "BULK" },
-      { id: 37, caloxCode: null, lindeCode: "OX MLC160-230", description: "OXYGEN LIQUID USP LC160", lindeCost: 116.97, caloxSaleRate: null, category: "Liquid Oxygen", size: "LC160" },
-      { id: 38, caloxCode: null, lindeCode: "OX MLC180-350", description: "OXYGEN LIQUID USP LC180", lindeCost: 141.08, caloxSaleRate: null, category: "Liquid Oxygen", size: "LC180" },
+      { id: 37, caloxCode: null, lindeCode: "OX MLC160-230", description: "OXYGEN LIQUID USP LC160", lindeCost: 133.82, caloxSaleRate: null, category: "Liquid Oxygen", size: "LC160" },
+      { id: 38, caloxCode: null, lindeCode: "OX MLC180-350", description: "OXYGEN LIQUID USP LC180", lindeCost: 155.19, caloxSaleRate: null, category: "Liquid Oxygen", size: "LC180" },
       { id: 39, caloxCode: null, lindeCode: "CYL RENTAL", description: "CYL 210", lindeCost: 3.11, caloxSaleRate: null, category: "Cylinder Rental", size: "210" },
       { id: 40, caloxCode: null, lindeCode: "CYL RENTAL", description: "CYL 230", lindeCost: 4.65, caloxSaleRate: null, category: "Cylinder Rental", size: "230" },
       { id: 41, caloxCode: null, lindeCode: "CYL RENTAL", description: "CYL 310", lindeCost: 3.11, caloxSaleRate: null, category: "Cylinder Rental", size: "310" },
